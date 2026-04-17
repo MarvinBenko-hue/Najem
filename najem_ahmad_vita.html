@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Najem Ahmad – Schauspielervita</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --black2: #111111;
+    --white: #f4efe6;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --gold-dim: rgba(201,168,76,0.18);
+    --grey: #7a7a7a;
+    --grey2: #3a3a3a;
+    --kurdish: #e05c3a;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── GRAIN ── */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 140px 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 7vw, 108px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -3px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.9s ease 0.35s both;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.8;
+    max-width: 380px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    animation: fadeUp 0.9s ease 0.5s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    animation: fadeUp 0.9s ease 0.65s both;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .hero-stat-lbl {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .hero-right {
+    position: relative;
+    background: var(--black2);
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 60%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(135deg, #111 0%, #080808 100%);
+  }
+
+  .hero-initials {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(120px, 14vw, 200px);
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(201,168,76,0.06);
+    letter-spacing: -8px;
+    user-select: none;
+    animation: fadeIn 1.5s ease 0.8s both;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: fadeUp 0.9s ease 0.9s both;
+  }
+
+  .hero-badge-box {
+    background: var(--gold);
+    color: var(--black);
+    padding: 20px 32px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .hero-badge-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    display: block;
+  }
+
+  .hero-badge-lbl {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .hero-badge-sub {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+
+  /* vertical line decoration */
+  .hero-vline {
+    position: absolute;
+    top: 140px;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2) 30%, rgba(201,168,76,0.2) 70%, transparent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── KURDISH HIGHLIGHT BANNER ── */
+  .kurdish-banner {
+    background: var(--kurdish);
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kurdish-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.2) 0%, transparent 40%);
+  }
+
+  .kurdish-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .kurdish-text {
+    position: relative;
+    z-index: 1;
+  }
+
+  .kurdish-text strong {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    display: block;
+    color: #fff;
+  }
+
+  .kurdish-text span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.5px;
+  }
+
+  .kurdish-badge {
+    margin-left: auto;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 6px 16px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 100px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: var(--gold-dim);
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 64px;
+    letter-spacing: -1.5px;
+  }
+
+  .section-heading em { font-style: italic; color: var(--gold); }
+
+  /* ── SPRACHEN ── */
+  #sprachen { background: var(--black2); }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .lang-card {
+    position: relative;
+    padding: 40px 36px;
+    border: 1px solid var(--grey2);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .lang-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+
+  .lang-card.kurdish-card {
+    border-color: var(--kurdish);
+    background: linear-gradient(135deg, rgba(224,92,58,0.06) 0%, transparent 60%);
+  }
+
+  .lang-card.kurdish-card:hover {
+    border-color: var(--kurdish);
+    box-shadow: 0 0 40px rgba(224,92,58,0.12);
+  }
+
+  .lang-card-flag {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .lang-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .lang-card.kurdish-card .lang-card-name { color: var(--kurdish); }
+
+  .lang-card-level {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .lang-card.kurdish-card .lang-card-level {
+    color: var(--kurdish);
+    opacity: 0.8;
+  }
+
+  .lang-card-desc {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--grey);
+  }
+
+  .lang-card-desc strong { color: var(--white); }
+
+  .casting-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--kurdish);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    font-weight: 500;
+  }
+
+  .lang-bar {
+    height: 2px;
+    background: var(--grey2);
+    margin-top: 20px;
+  }
+
+  .lang-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    animation: barGrow 1.4s cubic-bezier(0.4,0,0.2,1) both;
+  }
+
+  .lang-card.kurdish-card .lang-bar-fill { background: var(--kurdish); }
+
+  @keyframes barGrow {
+    from { width: 0; }
+  }
+
+  /* ── ERFAHRUNG ── */
+  #erfahrung { background: var(--black); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+    padding-left: 0;
+    position: relative;
+    align-items: start;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.7s ease forwards;
+  }
+
+  .tl-item:nth-child(1) { animation-delay: 0.1s; }
+  .tl-item:nth-child(2) { animation-delay: 0.25s; }
+  .tl-item:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .tl-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-align: right;
+    padding-top: 2px;
+    line-height: 1.4;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--gold);
+    background: var(--black);
+    transform: rotate(45deg);
+  }
+
+  .tl-body {
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .tl-sub {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--grey);
+    max-width: 520px;
+  }
+
+  /* ── FÄHIGKEITEN ── */
+  #faehigkeiten { background: var(--black2); }
+
+  .skills-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-tag {
+    border: 1px solid var(--grey2);
+    padding: 8px 18px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    transform: scale(1.03);
+  }
+
+  .staerken-list { list-style: none; }
+
+  .staerken-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+    color: rgba(244,239,230,0.8);
+    line-height: 1.6;
+  }
+
+  .staerken-item .diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  /* ── DATEN ── */
+  #daten { background: var(--black); }
+
+  .daten-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--grey2);
+  }
+
+  .daten-cell {
+    padding: 32px 28px;
+    border-right: 1px solid var(--grey2);
+  }
+
+  .daten-cell:last-child { border-right: none; }
+
+  .daten-key {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 10px;
+  }
+
+  .daten-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: var(--black2);
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 220px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    color: var(--white);
+  }
+
+  .quote-author {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--grey2);
+    padding: 36px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .footer-name span { color: var(--gold); font-style: italic; }
+
+  .footer-note {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+
+  .footer-copy {
+    font-size: 10px;
+    color: rgba(201,168,76,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 24px 60px; }
+    .hero-right { height: 280px; }
+    section { padding: 70px 24px; }
+    .kurdish-banner { padding: 20px 24px; }
+    .lang-grid { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 80px 1fr; gap: 20px; }
+    .skills-wrap { grid-template-columns: 1fr; gap: 48px; }
+    .daten-grid { grid-template-columns: repeat(2, 1fr); }
+    .daten-cell:nth-child(2) { border-right: none; }
+    .daten-cell:nth-child(3) { border-right: 1px solid var(--grey2); }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .quote-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Najem <span>Ahmad</span></a>
+  <ul class="nav-links">
+    <li><a href="#sprachen">Sprachen</a></li>
+    <li><a href="#erfahrung">Erfahrung</a></li>
+    <li><a href="#faehigkeiten">Fähigkeiten</a></li>
+    <li><a href="#daten">Daten</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-label">Schauspielervita · Offizielles Portfolio</div>
+    <h1 class="hero-name">
+      Najem<br>
+      <em>Ahmad</em>
+    </h1>
+    <p class="hero-tagline">
+      Seit 7 Jahren auf der Bühne. Ausgedrückt in drei Sprachen. Verwurzelt in zwei Kulturen — bereit für jede Rolle.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">7</span>
+        <span class="hero-stat-lbl">Jahre Erfahrung</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">3</span>
+        <span class="hero-stat-lbl">Sprachen</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">168</span>
+        <span class="hero-stat-lbl">cm Größe</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-initials">NA</div>
+    <div class="hero-badge">
+      <div class="hero-badge-box">
+        <span class="hero-badge-big">16</span>
+        <span class="hero-badge-lbl">Spielalter</span>
+      </div>
+      <div class="hero-badge-sub">Jahrgang 2009</div>
+    </div>
+    <div class="hero-vline"></div>
+  </div>
+</section>
+
+<!-- KURDISH HIGHLIGHT BANNER -->
+<div class="kurdish-banner">
+  <div class="kurdish-icon">🟠</div>
+  <div class="kurdish-text">
+    <strong>Kurdisch als Casting-Besonderheit</strong>
+    <span>Kurdisch (Kurmandschi) wird als seltene Muttersprache im Casting besonders nachgefragt — Najem spricht es fließend von Geburt an.</span>
+  </div>
+  <div class="kurdish-badge">Casting-Pflicht</div>
+</div>
+
+<!-- SPRACHEN -->
+<section id="sprachen">
+  <div class="section-label">Sprachkompetenz</div>
+  <h2 class="section-heading">Drei <em>Sprachen,</em><br>eine Stimme.</h2>
+
+  <div class="lang-grid">
+
+    <!-- KURDISCH -->
+    <div class="lang-card kurdish-card">
+      <div class="casting-badge">⚑ Casting-Pflicht</div>
+      <span class="lang-card-flag">🔶</span>
+      <div class="lang-card-name">Kurdisch</div>
+      <span class="lang-card-level">Muttersprache · Kurmandschi</span>
+      <p class="lang-card-desc">
+        <strong>Fließend von Geburt an.</strong> Kurmandschi ist Najmens Erstsprache — authentisch, akzentfrei und emotional ausdrucksstark. Diese Sprache ist im deutschsprachigen Schauspiel <strong>äußerst selten</strong> und stellt eine wertvolle Casting-Besonderheit dar.
+      </p>
+      <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+    </div>
+
+    <!-- DEUTSCH -->
+    <div class="lang-card">
+      <span class="lang-card-flag">🇩🇪</span>
+      <div class="lang-card-name">Deutsch</div>
+      <span class="lang-card-level">Muttersprache · C2</span>
+      <p class="lang-card-desc">
+        <strong>Fließend und bühnenerprobt.</strong> Najem ist in Deutschland aufgewachsen und beherrscht die deutsche Sprache auf muttersprachlichem Niveau — inklusive natürlicher Intonation und Dialektfähigkeit.
+      </p>
+      <div class="lang-bar"><div class="lang-bar-fill" style="width:100%; animation-delay:0.2s"></div></div>
+    </div>
+
+    <!-- ENGLISCH -->
+    <div class="lang-card">
+      <span class="lang-card-flag">🇬🇧</span>
+      <div class="lang-card-name">Englisch</div>
+      <span class="lang-card-level">Fortgeschritten · B2 / C1</span>
+      <p class="lang-card-desc">
+        <strong>Sicher in Kommunikation & Text.</strong> Englisch wird aktiv gesprochen und verstanden — sowohl im schulischen als auch im alltäglichen Kontext, mit stetig wachsender Sicherheit.
+      </p>
+      <div class="lang-bar"><div class="lang-bar-fill" style="width:82%; animation-delay:0.4s"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ERFAHRUNG -->
+<section id="erfahrung">
+  <div class="section-label">Bühnenerfahrung</div>
+  <h2 class="section-heading">7 Jahre auf der<br><em>Bühne.</em></h2>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-year">2024<br>– heute</div>
+      <div class="tl-body">
+        <div class="tl-dot"></div>
+        <div class="tl-sub">Aktuell · Schultheater</div>
+        <h3 class="tl-title">Hauptrollen & Ensembleproduktionen</h3>
+        <p class="tl-desc">Tragende Rollen in schulischen Theaterproduktionen. Charakterdarstellung auf hohem Niveau, ausgeprägte Bühnenpräsenz sowie sicherer Umgang mit Improvisation und Textarbeit.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2021<br>– 2024</div>
+      <div class="tl-body">
+        <div class="tl-dot"></div>
+        <div class="tl-sub">Aufbauphase · Schultheater</div>
+        <h3 class="tl-title">Ensemble & Soloerfahrung</h3>
+        <p class="tl-desc">Kontinuierliche Mitwirkung in jährlichen Bühnenproduktionen. Intensive Auseinandersetzung mit klassischen und modernen Theaterstücken, Aufbau von Ensemble- und Einzelerfahrung vor echtem Publikum.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2018<br>– 2021</div>
+      <div class="tl-body">
+        <div class="tl-dot"></div>
+        <div class="tl-sub">Anfänge · Schultheater</div>
+        <h3 class="tl-title">Erste Bühnenerfahrungen mit 9 Jahren</h3>
+        <p class="tl-desc">Früher Einstieg ins Schauspiel. Grundlagen der Bühnenkunst: Sprechtraining, Körpersprache, Rolleninterpretation und das erste Auftreten vor Publikum. Sofortige Leidenschaft für die Bühne.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FÄHIGKEITEN -->
+<section id="faehigkeiten">
+  <div class="section-label">Skills & Fähigkeiten</div>
+  <h2 class="section-heading">Was ich<br><em>mitbringe.</em></h2>
+
+  <div class="skills-wrap">
+    <div>
+      <p style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--grey); margin-bottom:20px;">Hobbys & Interessen</p>
+      <div class="skills-list">
+        <div class="skill-tag">Improvisation</div>
+        <div class="skill-tag">Sprechtraining</div>
+        <div class="skill-tag">Körpersprache</div>
+        <div class="skill-tag">Fußball</div>
+        <div class="skill-tag">Musikhören</div>
+        <div class="skill-tag">Kreatives Schreiben</div>
+        <div class="skill-tag">Filmanalyse</div>
+        <div class="skill-tag">Rollenanalyse</div>
+        <div class="skill-tag">Ensemble</div>
+        <div class="skill-tag">Bewegung</div>
+        <div class="skill-tag">Storytelling</div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--grey); margin-bottom:20px;">Besondere Stärken</p>
+      <ul class="staerken-list">
+        <li class="staerken-item">
+          <div class="diamond"></div>
+          Emotionale Ausdrucksstärke & Empathiefähigkeit
+        </li>
+        <li class="staerken-item">
+          <div class="diamond"></div>
+          Schnelle Rollenauffassung & Textadaption
+        </li>
+        <li class="staerken-item">
+          <div class="diamond"></div>
+          Mehrsprachige Authentizität (Kurdisch / Deutsch)
+        </li>
+        <li class="staerken-item">
+          <div class="diamond"></div>
+          7 Jahre kontinuierliche Bühnendisziplin
+        </li>
+        <li class="staerken-item">
+          <div class="diamond"></div>
+          Zuverlässig, teamfähig & motiviert
+        </li>
+        <li class="staerken-item">
+          <div class="diamond"></div>
+          Natürliche Bühnenpräsenz seit dem Kindesalter
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PERSÖNLICHE DATEN -->
+<section id="daten" style="padding-top: 0; padding-bottom: 100px;">
+  <div class="section-label">Persönliche Daten</div>
+  <h2 class="section-heading" style="margin-bottom:40px;">Auf einen<br><em>Blick.</em></h2>
+
+  <div class="daten-grid">
+    <div class="daten-cell">
+      <div class="daten-key">Geburtsjahrgang</div>
+      <div class="daten-val">2009</div>
+    </div>
+    <div class="daten-cell">
+      <div class="daten-key">Spielalter</div>
+      <div class="daten-val">14 – 18</div>
+    </div>
+    <div class="daten-cell">
+      <div class="daten-key">Körpergröße</div>
+      <div class="daten-val">168 cm</div>
+    </div>
+    <div class="daten-cell">
+      <div class="daten-key">Haarfarbe</div>
+      <div class="daten-val">Dunkelbraun</div>
+    </div>
+    <div class="daten-cell" style="border-top: 1px solid var(--grey2);">
+      <div class="daten-key">Augenfarbe</div>
+      <div class="daten-val">Dunkelbraun</div>
+    </div>
+    <div class="daten-cell" style="border-top: 1px solid var(--grey2);">
+      <div class="daten-key">Erfahrung</div>
+      <div class="daten-val">7 Jahre</div>
+    </div>
+    <div class="daten-cell" style="border-top: 1px solid var(--grey2);">
+      <div class="daten-key">Sprachen</div>
+      <div class="daten-val" style="font-size:15px;">Kurd. · DE · EN</div>
+    </div>
+    <div class="daten-cell" style="border-top: 1px solid var(--grey2);">
+      <div class="daten-key">Fotos / Referenzen</div>
+      <div class="daten-val" style="font-size:13px; color:var(--gold);">Auf Anfrage</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <p class="quote-text">
+    Die Bühne ist mein Zuhause — seit dem ersten Moment, in dem ich vor Publikum stand, wusste ich: Schauspiel ist nicht nur, was ich tue. Es ist, wer ich bin.
+  </p>
+  <div class="quote-author">— Najem Ahmad</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Najem <span>Ahmad</span></div>
+  <div class="footer-note">Schauspielervita · 2025</div>
+  <div class="footer-copy">Fotos & Referenzen auf Anfrage</div>
+</footer>
+
+</body>
+</html>
